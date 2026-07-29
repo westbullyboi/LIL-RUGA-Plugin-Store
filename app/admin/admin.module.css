@@ -1,0 +1,299 @@
+.shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.brand span {
+  color: var(--color-text-dim);
+  font-weight: 400;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+}
+
+.navLink {
+  color: var(--color-text-muted);
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+.navActive {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.logoutForm button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-text-dim);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.logoutForm button:hover {
+  color: var(--color-text);
+}
+
+.main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 32px 96px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.newButton {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 6px;
+}
+
+.newButton:hover {
+  color: var(--color-bg);
+  filter: brightness(1.08);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: top;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.rowActions {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.rowActions form {
+  display: contents;
+}
+
+.linkButton {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-text-dim);
+}
+
+.linkButton:hover {
+  color: var(--color-text);
+}
+
+.dangerButton {
+  composes: linkButton;
+  color: #d9705a;
+}
+
+.dangerButton:hover {
+  color: #ff6b4a;
+}
+
+.empty {
+  padding: 32px 0;
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--color-text-dim);
+}
+
+.cardCount {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+.field input[type='text'],
+.field input[type='number'],
+.field input[type='date'],
+.field input[type='password'],
+.field select,
+.field textarea {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.checkboxField {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkboxField label {
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.formActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.submitButton {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 6px;
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.submitButton:hover {
+  filter: brightness(1.08);
+}
+
+.cancelLink {
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+.cancelLink:hover {
+  color: var(--color-text);
+}
+
+.error {
+  font-size: 13px;
+  color: #ff6b4a;
+  margin: 0;
+}
+
+.loginShell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  padding: 24px;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loginTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
