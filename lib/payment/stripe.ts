@@ -1,11 +1,18 @@
 import Stripe from 'stripe'
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2023-10-16' as any,
-})
+let stripe: Stripe | null = null
+
+export function getStripe() {
+  if (!stripe) {
+    stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
+      apiVersion: '2023-10-16' as any,
+    })
+  }
+  return stripe
+}
 
 export async function createCheckoutSession(pluginId: string, userId: string, pluginName: string, price: number) {
-  const session = await stripe.checkout.sessions.create({
+  const session = await getStripe().checkout.sessions.create({
     payment_method_types: ['card'],
     mode: 'payment',
     customer_email: undefined, // You can add user email here
@@ -34,11 +41,11 @@ export async function createCheckoutSession(pluginId: string, userId: string, pl
 }
 
 export async function getSessionDetails(sessionId: string) {
-  return stripe.checkout.sessions.retrieve(sessionId)
+  return getStripe().checkout.sessions.retrieve(sessionId)
 }
 
 export async function createPaymentIntent(pluginId: string, userId: string, amount: number) {
-  return stripe.paymentIntents.create({
+  return getStripe().paymentIntents.create({
     amount: Math.round(amount * 100),
     currency: 'usd',
     metadata: {
