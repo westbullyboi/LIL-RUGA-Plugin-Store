@@ -76,7 +76,7 @@ export default function PurchasesPage() {
 
           {stats.purchases.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '50px', backgroundColor: '#f9f9f9', borderRadius: '8px' }}>
-              <p style={{ color: '#666', marginBottom: '20px' }}>You haven't made any purchases yet.</p>
+              <p style={{ color: '#666', marginBottom: '20px' }}>You haven&apos;t made any purchases yet.</p>
               <Link href="/plugins">
                 <button
                   style={{

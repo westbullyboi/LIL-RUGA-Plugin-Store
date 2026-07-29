@@ -3,6 +3,8 @@ import { withAuth, AuthenticatedRequest } from '@/lib/auth/middleware'
 import { query } from '@/lib/db/client'
 import { PluginCreateRequest } from '@/lib/types'
 
+export const dynamic = 'force-dynamic'
+
 async function handler(req: AuthenticatedRequest) {
   if (req.method !== 'POST') {
     return NextResponse.json({ success: false, error: 'Method not allowed' }, { status: 405 })

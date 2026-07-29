@@ -4,6 +4,8 @@ import { hashPassword } from '@/lib/auth/bcrypt'
 import { generateToken } from '@/lib/auth/jwt'
 import { RegisterRequest } from '@/lib/types'
 
+export const dynamic = 'force-dynamic'
+
 export async function POST(req: NextRequest) {
   try {
     const body: RegisterRequest = await req.json()

@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getSessionDetails } from '@/lib/payment/stripe'
 import { query } from '@/lib/db/client'
 
+export const dynamic = 'force-dynamic'
+
+
 export async function GET(req: NextRequest) {
   try {
     const sessionId = req.nextUrl.searchParams.get('session_id')

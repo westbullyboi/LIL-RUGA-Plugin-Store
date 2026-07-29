@@ -3,6 +3,8 @@ import { withAuth, AuthenticatedRequest } from '@/lib/auth/middleware'
 import { query } from '@/lib/db/client'
 import { getStorageProvider } from '@/lib/storage/s3'
 
+export const dynamic = 'force-dynamic'
+
 async function handler(
   req: AuthenticatedRequest,
   { params }: { params: { id: string } }

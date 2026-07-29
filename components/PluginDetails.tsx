@@ -160,7 +160,7 @@ export function PluginDetails({
         <div>
           <h3>Support & Documentation</h3>
           <p style={{ marginTop: '10px' }}>
-            Visit the developer's website or contact support for help with installation and troubleshooting.
+            Visit the developer&apos;s website or contact support for help with installation and troubleshooting.
           </p>
         </div>
       </div>

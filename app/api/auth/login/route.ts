@@ -4,6 +4,8 @@ import { comparePassword } from '@/lib/auth/bcrypt'
 import { generateToken } from '@/lib/auth/jwt'
 import { LoginRequest } from '@/lib/types'
 
+export const dynamic = 'force-dynamic'
+
 export async function POST(req: NextRequest) {
   try {
     const body: LoginRequest = await req.json()

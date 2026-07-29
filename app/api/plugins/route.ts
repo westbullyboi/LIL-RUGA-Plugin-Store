@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { withAuth, AuthenticatedRequest } from '@/lib/auth/middleware'
 import { query } from '@/lib/db/client'
 
+export const dynamic = 'force-dynamic'
+
 async function handler(req: AuthenticatedRequest) {
   if (req.method !== 'GET') {
     return NextResponse.json({ success: false, error: 'Method not allowed' }, { status: 405 })
