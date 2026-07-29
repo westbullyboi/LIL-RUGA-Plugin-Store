@@ -5,6 +5,11 @@ import { redirect } from 'next/navigation'
 import type { Category } from '@prisma/client'
 import { createPlugin, deletePlugin, updatePlugin, type PluginInput } from '@/lib/plugins'
 
+function toNullableString(value: FormDataEntryValue | null): string | null {
+  const trimmed = String(value ?? '').trim()
+  return trimmed || null
+}
+
 function parsePluginForm(formData: FormData): PluginInput {
   return {
     slug: String(formData.get('slug') ?? '').trim(),
@@ -14,6 +19,8 @@ function parsePluginForm(formData: FormData): PluginInput {
     price: Number(formData.get('price') ?? 0),
     isNew: formData.get('isNew') === 'on',
     description: String(formData.get('description') ?? '').trim(),
+    downloadUrl: toNullableString(formData.get('downloadUrl')),
+    purchaseUrl: toNullableString(formData.get('purchaseUrl')),
     sortOrder: Number(formData.get('sortOrder') ?? 0),
   }
 }

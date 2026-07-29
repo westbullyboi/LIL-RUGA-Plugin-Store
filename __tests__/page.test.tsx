@@ -16,6 +16,8 @@ function makePlugin(overrides: Partial<Plugin>): Plugin {
     price: 0,
     isNew: false,
     description: '',
+    downloadUrl: null,
+    purchaseUrl: null,
     sortOrder: 0,
     createdAt: new Date(),
     updatedAt: new Date(),

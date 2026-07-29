@@ -60,12 +60,18 @@ export function PluginList({ plugins }: { plugins: Plugin[] }) {
               <div className={styles.rowMeta}>
                 <span className={styles.rowFormat}>VST3 · AU</span>
                 <span className={styles.rowPrice}>{p.free ? '無料' : `$${p.price}`}</span>
-                <button
-                  type="button"
-                  className={p.free ? styles.rowButtonFree : styles.rowButtonPaid}
-                >
-                  {p.free ? 'ダウンロード' : '購入する'}
-                </button>
+                {(() => {
+                  const href = p.free ? p.downloadUrl : p.purchaseUrl
+                  const label = p.free ? 'ダウンロード' : '購入する'
+                  const buttonClass = p.free ? styles.rowButtonFree : styles.rowButtonPaid
+                  return href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+                      {label}
+                    </a>
+                  ) : (
+                    <span className={`${buttonClass} ${styles.rowButtonDisabled}`}>{label}</span>
+                  )
+                })()}
               </div>
             </div>
           ))}

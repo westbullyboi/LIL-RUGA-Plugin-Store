@@ -23,6 +23,8 @@ model Plugin {
   price       Int      @default(0)
   isNew       Boolean  @default(false)
   description String
+  downloadUrl String?
+  purchaseUrl String?
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

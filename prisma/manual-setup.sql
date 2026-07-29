@@ -1,11 +1,15 @@
--- One-time manual setup for environments where `prisma migrate deploy` /
--- `npm run db:seed` cannot be run (e.g. pasted directly into the Neon SQL
--- Editor). Paste this whole file and run it once.
+-- One-time manual setup for a FRESH, empty database, for environments where
+-- `prisma migrate deploy` / `npm run db:seed` can't be run (e.g. pasted
+-- directly into the Neon SQL Editor). Paste this whole file and run it once.
 --
--- It creates the schema (identical to prisma/migrations/20260729121954_init)
--- and inserts the same seed data as prisma/seed.ts, then records the
--- migration as applied so a later `prisma migrate deploy` from a normal
--- Node environment won't try to redo it.
+-- If you already ran an earlier version of this file (before the
+-- downloadUrl/purchaseUrl columns existed), don't rerun this one — use
+-- manual-add-plugin-links.sql instead.
+--
+-- It creates the schema (identical to prisma/migrations/*) and inserts the
+-- same seed data as prisma/seed.ts, then records both migrations as applied
+-- so a later `prisma migrate deploy` from a normal Node environment won't
+-- try to redo them.
 
 -- ============================================================
 -- Schema (prisma/migrations/20260729121954_init/migration.sql)
@@ -24,6 +28,8 @@ CREATE TABLE "Plugin" (
     "price" INTEGER NOT NULL DEFAULT 0,
     "isNew" BOOLEAN NOT NULL DEFAULT false,
     "description" TEXT NOT NULL,
+    "downloadUrl" TEXT,
+    "purchaseUrl" TEXT,
     "sortOrder" INTEGER NOT NULL DEFAULT 0,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -78,7 +84,8 @@ CREATE TABLE "_prisma_migrations" (
 INSERT INTO "_prisma_migrations"
   (id, checksum, finished_at, migration_name, applied_steps_count, started_at)
 VALUES
-  (gen_random_uuid()::text, '05422e3b0ff420207c785cc52e5a7e1bd4f3aff3a575a36c3f413449570287ba', now(), '20260729121954_init', 4, now());
+  (gen_random_uuid()::text, '05422e3b0ff420207c785cc52e5a7e1bd4f3aff3a575a36c3f413449570287ba', now(), '20260729121954_init', 4, now()),
+  (gen_random_uuid()::text, '00a960035320473c0aec61f7a66aad382cc4b62c66f1e1e7b4185f69ad684d03', now(), '20260729132056_add_plugin_links', 1, now());
 
 -- ============================================================
 -- Seed data (matches prisma/seed.ts)

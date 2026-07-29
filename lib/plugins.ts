@@ -32,6 +32,8 @@ export interface PluginInput {
   price: number
   isNew: boolean
   description: string
+  downloadUrl: string | null
+  purchaseUrl: string | null
   sortOrder: number
 }
 

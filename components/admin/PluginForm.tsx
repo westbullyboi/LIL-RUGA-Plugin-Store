@@ -60,6 +60,26 @@ export function PluginForm({
         <textarea id="description" name="description" defaultValue={defaultValues?.description} required />
       </div>
       <div className={styles.field}>
+        <label htmlFor="downloadUrl">ダウンロードURL(無料プラグイン用)</label>
+        <input
+          id="downloadUrl"
+          name="downloadUrl"
+          type="text"
+          defaultValue={defaultValues?.downloadUrl ?? ''}
+          placeholder="https://..."
+        />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="purchaseUrl">購入URL(有料プラグイン用)</label>
+        <input
+          id="purchaseUrl"
+          name="purchaseUrl"
+          type="text"
+          defaultValue={defaultValues?.purchaseUrl ?? ''}
+          placeholder="https://..."
+        />
+      </div>
+      <div className={styles.field}>
         <label htmlFor="sortOrder">表示順(小さいほど上に表示)</label>
         <input id="sortOrder" name="sortOrder" type="number" defaultValue={defaultValues?.sortOrder ?? 0} required />
       </div>
