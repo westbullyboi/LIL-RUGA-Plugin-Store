@@ -7,17 +7,24 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "migrate": "ts-node lib/db/migrate.ts"
   },
   "repository": {
     "type": "git",
     "url": "http://local_proxy@127.0.0.1:41729/git/westbullyboi/LIL-RUGA-Plugin-Store"
   },
-  "keywords": ["DAW", "plugin", "VST3", "AU"],
+  "keywords": [
+    "DAW",
+    "plugin",
+    "VST3",
+    "AU"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "next": "^14.0.0",
+    "pg": "^8.22.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
