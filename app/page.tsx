@@ -1,9 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { PluginList } from '@/components/PluginList'
+import { getPlugins } from '@/lib/plugins'
 import styles from './page.module.css'
 
-export default function Home() {
+export const dynamic = 'force-dynamic'
+
+export default async function Home() {
+  const plugins = await getPlugins()
+
   return (
     <>
       <section className={styles.hero}>
@@ -39,7 +44,7 @@ export default function Home() {
         </Link>
       </section>
 
-      <PluginList />
+      <PluginList plugins={plugins} />
     </>
   )
 }

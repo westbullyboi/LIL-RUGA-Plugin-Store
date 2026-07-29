@@ -1,12 +1,12 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { CATEGORY_LABELS, plugins, type CategoryFilter } from '@/lib/plugins'
+import { CATEGORY_LABELS, type CategoryFilter, type Plugin } from '@/lib/plugins'
 import styles from './PluginList.module.css'
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as CategoryFilter[]
 
-export function PluginList() {
+export function PluginList({ plugins }: { plugins: Plugin[] }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('ALL')
 
@@ -17,7 +17,7 @@ export function PluginList() {
         (category === 'ALL' || p.category === category) &&
         (!q || p.name.toLowerCase().includes(q) || p.description.includes(query.trim()))
     )
-  }, [query, category])
+  }, [query, category, plugins])
 
   return (
     <section id="plugins" className={styles.section}>
