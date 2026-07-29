@@ -1,0 +1,51 @@
+.hero {
+  padding: 32px 0 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.list {
+  padding: 16px 0 96px;
+  max-width: 720px;
+}
+
+.post {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.postMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+
+.postTagRelease {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.postTagDefault {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.postTitle {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.postBody {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
